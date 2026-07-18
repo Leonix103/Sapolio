@@ -24,17 +24,27 @@ public class sistemaVida : MonoBehaviour
         }
     }
 
-    private void Morir() // Método
+    private void Morir() // Método privado que se llama cuando la vida llega a cero
     {
         print(gameObject.name + " ha sido eliminado."); // Avisamos en la consola que el objeto ha muerto
 
         if (gameObject.CompareTag("Enemigo")) // Si el objeto que murió es un enemigo, lo destruimos
         {
+            // NUEVO: Avisamos al GameManager antes de destruir el objeto
+            if (gameManager.instance != null)
+            {
+                gameManager.instance.EnemigoDerrotado();
+            }
             Destroy(gameObject);
         }
         else if (gameObject.CompareTag("Player"))
         {
-            print("¡Sapolio ha sido derrotado! Game Over."); // Si el jugador muere, mostramos un mensaje de derrota
+            print("¡Sapolio ha sido derrotado! Game Over.");
+            Time.timeScale = 0; // Detenemos el tiempo del juego
+            if (gameManager.instance != null)
+            {
+                gameManager.instance.juegoTerminado = true; // Indicamos al GameManager que el juego ha terminado
+            }
         }
     }
 }

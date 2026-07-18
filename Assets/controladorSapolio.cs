@@ -9,7 +9,6 @@ public class controladorSapolio : MonoBehaviour
     private float rotacionX = 0f;
     void Start()
     {
-        // Bloquearemos al cursor en el centro de la pantalla y lo ocultamos
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -19,10 +18,10 @@ public class controladorSapolio : MonoBehaviour
         RotarCamara();
         MoverPersonaje();
         if (Mouse.current.leftButton.wasPressedThisFrame)
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     private void RotarCamara()
@@ -30,10 +29,10 @@ public class controladorSapolio : MonoBehaviour
         // Capturamos el movimiento del ratón usando InputSystem, obtiene el movimiento del mouse (cuántos píxeles se ha desplazado) desde el cuadro (frame) anterior
         Vector2 deltaRaton = Mouse.current.delta.ReadValue();
 
-        // Con esta línea giramos al personaje de izquierda a derecha (Eje Y) según el movimiento del ratón
+        // Rotar el personaje de izquierda a derecha (Eje Y)
         transform.Rotate(Vector3.up * deltaRaton.x * sensibilidadRaton);
 
-        // Rotar la cámara de arriba a abajo (Eje X) para mirar hacia arriba y abajo
+        // Rotar la cámara de arriba a abajo (Eje X)
         if (puntoCamara != null)
         {
             rotacionX -= deltaRaton.y * sensibilidadRaton; // Invertimos el movimiento del ratón para que subir sea mirar hacia arriba

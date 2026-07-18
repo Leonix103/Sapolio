@@ -2,85 +2,113 @@ using UnityEngine;
 
 public class gameManager : MonoBehaviour
 {
-    public static gameManager instance;
+    public static gameManager instance; // Singleton
     public int puntajeTotal = 0;
     public bool juegoTerminado = false;
-    // Configuracion de temporizadores
-    public float tiempoNivel = 30f;   // 1 minutos de juego
-    public float tiempoParaSiguienteCucaracha = 2f;
-    private float cuentaRegresivaTiempo; // privado temporizador para fin de nivel
-    private float cuentaRegresivaSpawn; // privado spawn tempo
-    // Configuración de spawn de enemigos
-    public GameObject cucarachaPrefab; // Cucaracha
-    public GameObject moscaPrefab; // Mosca
-    public Transform jugador; // Referencia al jugador para spawn de enemigos
-    // Ajuste de distancia de spawn
+
+    [Header("Sistema de Niveles")]
+    public int nivelActual = 1;
+    public int enemigosDerrotados = 0;
+    public Transform jugadorObj; // El Transform de Sapolio
+    public Transform inicioNivel2;
+    public Transform inicioNivel3;
+
+    [Header("Configuración")]
+    public GameObject cucarachaPrefab;
+    public GameObject moscaPrefab;
+    public Transform jugador;
     public float distanciaMinimaSpawn = 5f;
     public float distanciaMaximaSpawn = 12f;
+    public float tiempoNivel = 120f;
+    public float tiempoParaSiguienteCucaracha = 2f;
+
+    private float cuentaRegresivaTiempo;
+    private float cuentaRegresivaSpawn;
+
+    void Awake()
+    {
+        if (instance == null) { instance = this; }
+        else { Destroy(gameObject); }
+    }
+
     void Start()
     {
-        if (instance == null)
-        {
-            instance = this;
-        }
-        else if (instance != this)
-        {
-            Destroy(gameObject);
-        }
         cuentaRegresivaTiempo = tiempoNivel;
         cuentaRegresivaSpawn = tiempoParaSiguienteCucaracha;
     }
 
     void Update()
     {
-        if (juegoTerminado) return; // Si el juego ha terminado, no hacemos nada más
-        cuentaRegresivaTiempo = cuentaRegresivaTiempo - Time.deltaTime; //Cuenta regresiva usando time.deltaTime
+        if (juegoTerminado) return;
+
+        cuentaRegresivaTiempo = cuentaRegresivaTiempo - Time.deltaTime;
 
         if (cuentaRegresivaTiempo <= 0)
         {
             print("¡SE ACABÓ EL TIEMPO!");
             Time.timeScale = 0;
-            return; // Final
+            juegoTerminado = true;
+            return;
         }
 
-        cuentaRegresivaSpawn = cuentaRegresivaSpawn - Time.deltaTime; // Spawn de cucarachas
+        cuentaRegresivaSpawn = cuentaRegresivaSpawn - Time.deltaTime;
 
         if (cuentaRegresivaSpawn <= 0)
         {
-            // Elegimos aleatoriamente entre cucaracha o mosca
             GameObject enemigo = (Random.Range(0, 2) == 0) ? cucarachaPrefab : moscaPrefab;
-
-            // Calculamos un punto aleatorio alrededor de Sapolio (X, Z)
             Vector2 direccion = Random.insideUnitCircle.normalized * Random.Range(distanciaMinimaSpawn, distanciaMaximaSpawn);
-
-            // Creamos la posición 3D. Le sumamos 3.5f en el eje Y para que AMBOS vuelen.
             Vector3 posicionFinal = jugador.position + new Vector3(direccion.x, 3.5f, direccion.y);
 
-            // Calculamos la rotación para que miren hacia el jugador
             Vector3 mirarA = jugador.position - posicionFinal;
             mirarA.y = 0;
 
-            // Aparecemos al enemigo y reiniciamos el reloj
             Instantiate(enemigo, posicionFinal, Quaternion.LookRotation(mirarA));
             cuentaRegresivaSpawn = tiempoParaSiguienteCucaracha;
         }
     }
-    public void SumarPunto()
-    {
-        if (juegoTerminado) return; // Evita sumar puntos si ya ganaste
 
+    public void SumarPunto() // Método para sumar puntos al puntaje total
+    {
+        if (juegoTerminado) return;
         puntajeTotal += 1;
-        // Rúbrica: "mostrar el nuevo puntaje en consola"
         print("Mi puntaje es: " + puntajeTotal);
     }
 
-    public void LlegarAMeta()
+    public void LlegarAMeta() // Método para indicar que el jugador ha ganado el juego
+    {
+        if (juegoTerminado) return;
+        juegoTerminado = true;
+        print("Has Ganado");
+        Time.timeScale = 0;
+    }
+    public void EnemigoDerrotado() // Método para avanzar de nivel al derrotar 10 enemigos
     {
         if (juegoTerminado) return;
 
-        juegoTerminado = true;
-        // Rúbrica: "Al llegar al objeto Meta deberá mostrarse..."
-        print("Has Ganado");
-        Time.timeScale = 0; // Congela el juego al ganar
+        enemigosDerrotados++;
+        print("Enemigo eliminado. Llevas: " + enemigosDerrotados + " / 10");
+
+        if (enemigosDerrotados >= 10)
+        {
+            AvanzarDeNivel();
+        }
+    }
+
+    private void AvanzarDeNivel() // Método para avanzar al siguiente nivel
+    {
+        if (nivelActual == 1)
+        {
+            print("¡Avanzando al Nivel 2 (Cocina)!");
+            jugadorObj.position = inicioNivel2.position;
+            nivelActual = 2;
+            enemigosDerrotados = 0; // Reiniciamos la cuenta para el siguiente nivel
+        }
+        else if (nivelActual == 2)
+        {
+            print("¡Avanzando al Nivel 3 (Baño)!");
+            jugadorObj.position = inicioNivel3.position;
+            nivelActual = 3;
+            enemigosDerrotados = 0; // Reiniciamos la cuenta
+        }
     }
 }

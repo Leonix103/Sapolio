@@ -1,23 +1,29 @@
 using UnityEngine;
 
-public class comportamientoCucaracha : MonoBehaviour
+public class cucarachaMoves : MonoBehaviour
 {
     public float velocidadCorrer = 5f;
     public float danoQueHace = 10f;
     public float velocidadGiro = 100f;
     private float temporizador = 0f;
     private float direccionGiro = 1f;
+    private Vector3 trayectoriaAtaque;
 
+    void Start()
+    {
+        trayectoriaAtaque = transform.forward;
+    }
     void Update()
     {
-        transform.position += transform.forward * velocidadCorrer * Time.deltaTime;
+        transform.position += trayectoriaAtaque * velocidadCorrer * Time.deltaTime;
+        // Tambaleo
         temporizador = temporizador + Time.deltaTime;
         if (temporizador >= 0.15f)
         {
             direccionGiro = direccionGiro * -1f;
             temporizador = 0f;
         }
-        // Aplicar el giro del tambaleo
+
         transform.Rotate(0, 0, velocidadGiro * direccionGiro * Time.deltaTime);
     }
 
