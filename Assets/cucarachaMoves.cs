@@ -5,39 +5,34 @@ public class comportamientoCucaracha : MonoBehaviour
     public float velocidadCorrer = 5f;
     public float danoQueHace = 10f;
     public float velocidadGiro = 100f;
-    private float temporizador = 0f; // privado, temporizador
-    private float direccionGiro = 1f; // privado, direccion de giro del modelo 3d
+    private float temporizador = 0f;
+    private float direccionGiro = 1f;
 
-    // Las cucarachas deben atacar defrente,
-    // y buscamos que su modelo se tambalee, para dar la sensacion de vuelo
     void Update()
     {
-        // Mueve la cucaracha constantemente hacia adelante usando transform.position
-        transform.position = transform.position + new Vector3(0, 0, -velocidadCorrer * Time.deltaTime);
-
-        // El cronómetro del tambaleo
+        transform.position += transform.forward * velocidadCorrer * Time.deltaTime;
         temporizador = temporizador + Time.deltaTime;
-        if (temporizador >= 0.15f) //Cada 0.15 seg
+        if (temporizador >= 0.15f)
         {
-            direccionGiro = direccionGiro * -1f; // Invierte la dirección del giro
-            temporizador = 0f; // reiniciamos el temporizador
+            direccionGiro = direccionGiro * -1f;
+            temporizador = 0f;
         }
-        // Aplicar el giro
+        // Aplicar el giro del tambaleo
         transform.Rotate(0, 0, velocidadGiro * direccionGiro * Time.deltaTime);
     }
-    private void OnCollisionEnter(Collision choque) //Script de daño
+
+    private void OnCollisionEnter(Collision choque)
     {
-        if (choque.gameObject.name == "Sapolio") // Si el objeto se llama Sapolio
+        if (choque.gameObject.CompareTag("Player"))
         {
-            // Le pedimos a Sapolio su script de vida (el mismo componente que usamos en el disparo)
             sistemaVida vidaSapolio = choque.gameObject.GetComponent<sistemaVida>();
 
-            if (vidaSapolio != null) //Ultima comprobacion si Sapolio tiene script Vida
+            if (vidaSapolio != null)
             {
-                vidaSapolio.RecibirDmg(danoQueHace); // Llamamos a su función pública para restarle salud
-                print("¡La cucaracha golpeó a Sapolio y le hizo daño!"); // Imprimimos en consola
+                vidaSapolio.RecibirDmg(danoQueHace);
+                print("¡La cucaracha golpeó a Sapolio y le hizo daño!");
             }
-            // Destruimos la cucaracha después del golpe, importante.
+
             Destroy(gameObject);
         }
     }
