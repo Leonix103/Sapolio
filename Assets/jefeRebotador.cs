@@ -1,17 +1,14 @@
 using UnityEngine;
 
-public class JefeRebotador : MonoBehaviour
+public class jefeRebotador : MonoBehaviour
 {
     public float velocidad = 8f;
     public float danoImpacto = 30f;
     private Vector3 direccion;
-
-    // Añadimos la referencia al motor de físicas
     private Rigidbody rb;
 
     void Start()
     {
-        // El script atrapa el Rigidbody automáticamente
         rb = GetComponent<Rigidbody>();
 
         Transform jugador = GameObject.FindGameObjectWithTag("Player").transform;
@@ -21,8 +18,6 @@ public class JefeRebotador : MonoBehaviour
             direccion.y = 0;
         }
     }
-
-    // CAMBIO IMPORTANTE: Usamos FixedUpdate en lugar de Update para todo lo que tenga físicas
     void FixedUpdate()
     {
         rb.linearVelocity = direccion * velocidad;
@@ -37,7 +32,6 @@ public class JefeRebotador : MonoBehaviour
         }
         else
         {
-            // El rebote matemático se mantiene igual
             direccion = Vector3.Reflect(direccion, choque.contacts[0].normal);
             direccion.y = 0;
         }

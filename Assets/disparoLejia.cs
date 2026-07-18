@@ -48,10 +48,8 @@ public class disparoLejia : MonoBehaviour
         Ray rayo = camaraPrincipal.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
         RaycastHit impacto;
 
-        // Si el rayo invisible choca con algo...
         if (Physics.Raycast(rayo, out impacto, rangoLejia))
         {
-            // 1. DIBUJO VISUAL: Una línea desde la mano HASTA el punto exacto donde chocó la bala
             Debug.DrawLine(puntoDeDisparo.position, impacto.point, Color.red, 0.1f); // 0.1f dura un parpadeo
 
             sistemaVida vida = impacto.collider.GetComponent<sistemaVida>();
