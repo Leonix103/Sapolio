@@ -19,11 +19,8 @@ public class disparoLejia : MonoBehaviour
 
     private void Disparar()
     {
-        // Capturamos la posición del mouse usando InputSystem
-        Vector2 posicionRaton = Mouse.current.position.ReadValue();
-
-        // Trazamos un rayo matemático desde la cámara pasando por el cursor
-        Ray rayoCamara = camaraPrincipal.ScreenPointToRay(posicionRaton);
+        // CAMARA AL HOMBRO - Disparamos desde el centro de la pantalla (Viewport 0.5, 0.5)
+        Ray rayoCamara = camaraPrincipal.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
         // Usamos Raycast en ese rayo para verificar si chocó con algo
         if (Physics.Raycast(rayoCamara, out RaycastHit impacto, rango))

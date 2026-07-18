@@ -25,7 +25,7 @@ public class comportamientoCucaracha : MonoBehaviour
         // Aplicar el giro
         transform.Rotate(0, 0, velocidadGiro * direccionGiro * Time.deltaTime);
     }
-    private void OnCollisionEnter(Collision choque) //Script de DA;O
+    private void OnCollisionEnter(Collision choque) //Script de daño
     {
         if (choque.gameObject.name == "Sapolio") // Si el objeto se llama Sapolio
         {
