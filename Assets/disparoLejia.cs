@@ -120,7 +120,7 @@ public class disparoLejia : MonoBehaviour
         }
     }
 
-    public void AñadirCargaAerosol(int cantidad)
+    public void AñadirCargaAerosol(int cantidad) // coleccionable
     {
         cargasAerosol += cantidad;
         print("¡Recarga recogida! Cargas de Aerosol: " + cargasAerosol);

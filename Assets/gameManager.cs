@@ -5,13 +5,13 @@ public class gameManager : MonoBehaviour
     public static gameManager instance; // Singleton
     public int puntajeTotal = 0;
     public bool juegoTerminado = false;
-
+    public int jefesDerrotados = 0;
     [Header("Sistema de Niveles")]
     public int nivelActual = 1;
     public int enemigosDerrotados = 0;
     public Transform jugadorObj; // El Transform de Sapolio
-    public Transform inicioNivel2;
-    public Transform inicioNivel3;
+    public Transform inicioNivel2; // tp a nivel 2
+    public Transform inicioNivel3; // tp a nivel 3
 
     [Header("Configuración")]
     public GameObject cucarachaPrefab;
@@ -19,7 +19,7 @@ public class gameManager : MonoBehaviour
     public Transform jugador;
     public float distanciaMinimaSpawn = 5f;
     public float distanciaMaximaSpawn = 12f;
-    public float tiempoNivel = 120f;
+    public float tiempoNivel = 120f; // 120 seg termina el juego
     public float tiempoParaSiguienteCucaracha = 2f;
 
     private float cuentaRegresivaTiempo;
@@ -59,11 +59,11 @@ public class gameManager : MonoBehaviour
             Vector2 direccion = Random.insideUnitCircle.normalized * Random.Range(distanciaMinimaSpawn, distanciaMaximaSpawn);
             Vector3 posicionFinal = jugador.position + new Vector3(direccion.x, 3.5f, direccion.y);
 
-            Vector3 mirarA = jugador.position - posicionFinal;
+            Vector3 mirarA = jugador.position - posicionFinal; // que mire al jugador cuando haga spawn
             mirarA.y = 0;
 
             Instantiate(enemigo, posicionFinal, Quaternion.LookRotation(mirarA));
-            cuentaRegresivaSpawn = tiempoParaSiguienteCucaracha;
+            cuentaRegresivaSpawn = tiempoParaSiguienteCucaracha; // cada 2 seg
         }
     }
 
@@ -109,6 +109,21 @@ public class gameManager : MonoBehaviour
             jugadorObj.position = inicioNivel3.position;
             nivelActual = 3;
             enemigosDerrotados = 0; // Reiniciamos la cuenta
+        }
+    }
+    public void JefeDerrotado()
+    {
+        jefesDerrotados++;
+
+        if (jefesDerrotados >= 2)
+        {
+            Debug.Log("¡Felicidades, has ganado el juego!");
+
+            // Congelamos el tiempo para detener toda la acción
+            Time.timeScale = 0;
+
+            // Opcional: Si tienes una variable de estado, actualízala
+            juegoTerminado = true;
         }
     }
 }

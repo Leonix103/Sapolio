@@ -1121,15 +1121,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 528f32de3a6392846be77379886acb5b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 88.85
+      value: 88.58
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 528f32de3a6392846be77379886acb5b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.68
+      value: 9.79
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 528f32de3a6392846be77379886acb5b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 15.64
+      value: 15.32
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 528f32de3a6392846be77379886acb5b, type: 3}
       propertyPath: m_LocalRotation.w
